@@ -27,11 +27,16 @@ This project avoids private pager imports such as `org.kde.plasma.private.pager`
 
 ```text
 .
+├── .gitignore
+├── LICENSE
 ├── metadata.json
 ├── README.md
 ├── INSTALL.md
 ├── DEVNOTES.md
+├── STORE-LISTING.md
 ├── TEST-CHECKLIST.md
+├── screenshots
+│   └── ...
 └── contents
     ├── config
     │   ├── config.qml
@@ -49,6 +54,13 @@ This project avoids private pager imports such as `org.kde.plasma.private.pager`
 - `kpackagetool6` for local install and upgrade
 - `dbus-send` for the desktop-switching workaround path
 - Plasma's public QML D-Bus helper module: `org.kde.plasma.workspace.dbus`
+
+## Repository Assets
+
+- `screenshots/` contains the panel and settings screenshots used for documentation and store publishing.
+- `STORE-LISTING.md` contains prepared KDE Store/OpenDesktop listing text and release notes.
+- `LICENSE` contains the repository license text.
+- `dist/` is the ignored output directory for release archives built from this repo.
 
 ## Installation
 
@@ -125,15 +137,16 @@ plasmashell --replace &
 
 You can copy either the project directory or a zip archive of it to another Plasma 6 machine and install it there with `kpackagetool6`.
 
-Example archive command:
+Example clean release archive command:
 
 ```bash
 cd /path/to/dot-desktop-indicator
-zip -r ../net.prime42.plasma.dotdesktopindicator.zip .
+mkdir -p dist
+zip -r dist/net.prime42.plasma.dotdesktopindicator.zip metadata.json contents LICENSE README.md
 ```
 
 Then install on the other machine:
 
 ```bash
-kpackagetool6 -t Plasma/Applet -i /path/to/net.prime42.plasma.dotdesktopindicator.zip
+kpackagetool6 -t Plasma/Applet -i /path/to/dist/net.prime42.plasma.dotdesktopindicator.zip
 ```

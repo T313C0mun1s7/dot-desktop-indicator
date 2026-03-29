@@ -80,7 +80,8 @@ Example command to create that archive from the parent directory of this project
 
 ```bash
 cd /path/to/dot-desktop-indicator
-zip -r ../net.prime42.plasma.dotdesktopindicator.zip .
+mkdir -p dist
+zip -r dist/net.prime42.plasma.dotdesktopindicator.zip metadata.json contents LICENSE README.md
 ```
 
 ## Fallback Plasma shell restart
