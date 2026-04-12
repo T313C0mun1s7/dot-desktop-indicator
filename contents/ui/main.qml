@@ -313,7 +313,7 @@ PlasmoidItem {
 
     Timer {
         id: wheelCooldownTimer
-        interval: 140
+        interval: Plasmoid.configuration.mouseWheelSwitchDelay
         repeat: false
         onTriggered: root.wheelSwitchCooldownActive = false
     }
