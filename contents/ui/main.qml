@@ -370,6 +370,13 @@ PlasmoidItem {
                 text: root.activeSymbolText
             }
 
+            MouseArea {
+                anchors.fill: parent
+                onWheel: wheel => {
+                    wheel.accepted = root.handleWheelSwitch(wheel.angleDelta.y);
+                }
+            }
+
             Row {
                 id: indicatorRow
                 anchors.centerIn: parent
@@ -423,10 +430,6 @@ PlasmoidItem {
                                     root.activateDesktop(parent.modelData.id);
                                 }
                                 mouse.accepted = true;
-                            }
-
-                            onWheel: wheel => {
-                                wheel.accepted = root.handleWheelSwitch(wheel.angleDelta.y);
                             }
                         }
                     }
