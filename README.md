@@ -19,9 +19,15 @@ This project avoids private pager imports such as `org.kde.plasma.private.pager`
 - Immediate updates when the active desktop changes
 - Immediate updates when desktops are added, removed, reordered, or renamed
 - Click a dot to switch directly to that desktop
-- Optional mouse wheel switching
+- Optional mouse wheel switching over the dots and the spaces between them
 - Optional custom active and inactive colors
 - Minimal configuration for symbols, font, spacing, colors, and wheel behavior
+
+## Mouse wheel switching
+
+When mouse wheel switching is enabled, scroll up or down anywhere over the indicator, including the gaps between dots, to move to the previous or next desktop. The widget follows KWin's desktop wrapping setting. Disable mouse wheel switching in the widget settings if you prefer to switch only by clicking a dot.
+
+The scroll area enhancement and configurable scroll delay were contributed by [muskit](https://github.com/muskit) in [pull request #1](https://github.com/T313C0mun1s7/dot-desktop-indicator/pull/1).
 
 ## Project structure
 

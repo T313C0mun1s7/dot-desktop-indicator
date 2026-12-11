@@ -21,9 +21,11 @@
 - Click each dot and confirm it switches to that desktop
 - Middle click a dot and confirm nothing happens
 - Right click the widget and confirm the normal plasmoid context menu still appears
-- Scroll wheel up over the widget and confirm it switches to the previous desktop when wheel switching is enabled
-- Scroll wheel down over the widget and confirm it switches to the next desktop when wheel switching is enabled
-- Disable wheel switching in the widget settings and confirm the wheel no longer switches desktops
+- With wheel switching enabled, scroll up and down over a dot and confirm the previous and next desktops are selected
+- Repeat over the gaps and padding between and around dots; confirm each area switches desktops
+- Check that wheel events over neighboring panel widgets retain their normal behavior
+- Disable wheel switching and repeat over dots, gaps, and padding; confirm no desktop switch occurs
+- Repeat the interaction checks on horizontal and vertical panels
 
 ## Configuration
 
