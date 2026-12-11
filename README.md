@@ -1,6 +1,6 @@
 # Dot Desktop Indicator
 
-Dot Desktop Indicator is a KDE Plasma 6 plasmoid that shows one centered dot per virtual desktop in a compact horizontal row.
+Dot Desktop Indicator is a KDE Plasma 6 plasmoid that shows one centered dot per virtual desktop in a compact row, or a column on a vertical panel.
 
 The active desktop is shown as a solid dot by default (`●`) and inactive desktops are shown as hollow dots by default (`○`). Each dot is clickable, mouse wheel switching can be enabled, and the widget is designed for panel use rather than thumbnails, labels, or preview paging.
 

@@ -6,6 +6,7 @@ import Qt5Compat.GraphicalEffects as GraphicalEffects
 
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasma5support as Plasma5Support
 import org.kde.plasma.workspace.dbus as DBus
 
@@ -326,11 +327,15 @@ PlasmoidItem {
 
             readonly property real horizontalPadding: Kirigami.Units.smallSpacing
             readonly property real verticalPadding: 1
+            readonly property bool verticalPanel: Plasmoid.formFactor === PlasmaCore.Types.Vertical
+            readonly property real availableThickness: verticalPanel
+                ? width - (horizontalPadding * 2)
+                : height - (verticalPadding * 2)
             readonly property int fontPixelSize: Math.max(
                 6,
                 Math.min(
                     Plasmoid.configuration.fontSize,
-                    Math.floor(Math.max(8, height - (verticalPadding * 2)) * 0.82)
+                    Math.floor(Math.max(8, availableThickness) * 0.82)
                 )
             )
             readonly property font inactiveFont: Qt.font({
@@ -351,12 +356,42 @@ PlasmoidItem {
             )) + 2
             readonly property real cellHeight: Math.ceil(Math.max(inactiveMetrics.height, activeMetrics.height)) + 2
 
-            implicitWidth: indicatorRow.implicitWidth + (horizontalPadding * 2)
-            implicitHeight: Math.max(indicatorRow.implicitHeight + (verticalPadding * 2), cellHeight + 2)
-            Layout.minimumWidth: implicitWidth
-            Layout.minimumHeight: implicitHeight
+            // The panel thickness determines the rendered font size, so its
+            // preferred thickness must use separate, unconstrained metrics.
+            implicitWidth: verticalPanel
+                ? Math.ceil(Math.max(
+                    preferredActiveMetrics.width,
+                    preferredActiveMetrics.advanceWidth,
+                    preferredInactiveMetrics.width,
+                    preferredInactiveMetrics.advanceWidth
+                )) + 2 + (horizontalPadding * 2)
+                : indicatorGrid.implicitWidth + (horizontalPadding * 2)
+            implicitHeight: verticalPanel
+                ? indicatorGrid.implicitHeight + (verticalPadding * 2)
+                : Math.ceil(Math.max(preferredActiveMetrics.height, preferredInactiveMetrics.height)) + 4
+            Layout.minimumWidth: verticalPanel ? 1 : implicitWidth
+            Layout.minimumHeight: verticalPanel ? implicitHeight : 1
             Layout.preferredWidth: implicitWidth
             Layout.preferredHeight: implicitHeight
+
+            TextMetrics {
+                id: preferredActiveMetrics
+                font: Qt.font({
+                    family: root.effectiveFontFamily,
+                    pixelSize: Math.max(6, Plasmoid.configuration.fontSize),
+                    bold: Plasmoid.configuration.boldActiveSymbol
+                })
+                text: root.activeSymbolText
+            }
+
+            TextMetrics {
+                id: preferredInactiveMetrics
+                font: Qt.font({
+                    family: root.effectiveFontFamily,
+                    pixelSize: Math.max(6, Plasmoid.configuration.fontSize)
+                })
+                text: root.inactiveSymbolText
+            }
 
             TextMetrics {
                 id: inactiveMetrics
@@ -377,9 +412,10 @@ PlasmoidItem {
                 }
             }
 
-            Row {
-                id: indicatorRow
+            Grid {
+                id: indicatorGrid
                 anchors.centerIn: parent
+                columns: representation.verticalPanel ? 1 : Math.max(1, root.desktopEntries.length)
                 spacing: Math.max(0, Plasmoid.configuration.spacing)
 
                 Repeater {

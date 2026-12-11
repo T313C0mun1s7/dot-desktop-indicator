@@ -45,4 +45,6 @@
 - Test the widget on a short panel height
 - Test the widget on a medium panel height
 - Test the widget on a taller panel height
-- Confirm the dots remain visually centered and do not look vertically offset
+- Test a vertical panel at narrow, medium, and wide widths with at least four desktops; confirm all symbols fit in a column
+- Resize both panel orientations with custom symbols, font sizes, and colors; confirm symbols remain centered and legible
+- Restart Plasma Shell and check its journal for widget-specific QML binding-loop warnings
