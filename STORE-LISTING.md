@@ -63,10 +63,10 @@ Use whichever tags the form allows:
 
 ## Suggested Screenshot Order
 
-1. `screenshots/Theme Colors - Active Normal - Inactive Not Dimmed (Panel).png`
-2. `screenshots/Manual Colors - Active Bold - Inactive Dimmed (Panel).png`
-3. `screenshots/Manual Colors - Active Bold - Inactive Dimmed (Settings).png`
-4. `screenshots/Theme Colors - Active Bold - Inactive Dimmed (Settings).png`
+1. `screenshots/ThemeColors-ActiveNormal-InactiveNotDimmed-Panel.png`
+2. `screenshots/ManualColors-ActiveBold-InactiveDimmed-Panel.png`
+3. `screenshots/ManualColors-ActiveBold-InactiveDimmed-Settings.png`
+4. `screenshots/ThemeColors-ActiveBold-InactiveDimmed-Settings.png`
 
 ## Suggested First Release Note
 
