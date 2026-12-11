@@ -195,18 +195,19 @@ KCM.SimpleKCM {
             onToggled: configGeneral.cfg_enableMouseWheelSwitching = checked
         }
 
-        
         QQC2.SpinBox {
             from: 0
             to: 1000
-            stepSize: 50
+            stepSize: 10
             editable: true
             value: configGeneral.cfg_mouseWheelSwitchDelay
 
-            Kirigami.FormData.label: i18n("Scroll delay:")
+            Kirigami.FormData.label: i18n("Scroll delay (ms):")
+            QQC2.ToolTip.visible: hovered
+            QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+            QQC2.ToolTip.text: i18n("Switch immediately, then ignore additional scrolling for this long.")
 
             onValueModified: configGeneral.cfg_mouseWheelSwitchDelay = value
-            onValueChanged: configGeneral.cfg_mouseWheelSwitchDelay = value
         }
     }
 }

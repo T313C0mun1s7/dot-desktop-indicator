@@ -43,7 +43,7 @@
       <default>true</default>
     </entry>
     <entry name="mouseWheelSwitchDelay" type="Int">
-      <default>150</default>
+      <default>140</default>
     </entry>
   </group>
 </kcfg>

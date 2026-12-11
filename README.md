@@ -27,6 +27,8 @@ This project avoids private pager imports such as `org.kde.plasma.private.pager`
 
 When mouse wheel switching is enabled, scroll up or down anywhere over the indicator, including the gaps between dots, to move to the previous or next desktop. The widget follows KWin's desktop wrapping setting. Disable mouse wheel switching in the widget settings if you prefer to switch only by clicking a dot.
 
+The first wheel event switches desktops immediately. **Scroll delay (ms)** sets how long the widget ignores further wheel events, from 0 to 1,000 milliseconds. The default is 140 ms, matching the original release. Increase the delay if a sensitive or free-spinning wheel makes you overshoot, or set it to 0 for rapid switching with a notched wheel.
+
 The scroll area enhancement and configurable scroll delay were contributed by [muskit](https://github.com/muskit) in [pull request #1](https://github.com/T313C0mun1s7/dot-desktop-indicator/pull/1).
 
 ## Project structure

@@ -27,6 +27,13 @@
 - Disable wheel switching and repeat over dots, gaps, and padding; confirm no desktop switch occurs
 - Repeat the interaction checks on horizontal and vertical panels
 
+## Scroll delay
+
+- On a fresh instance, confirm **Scroll delay (ms)** starts at 140. Scroll rapidly in each direction and check that events arriving during the cooldown are ignored.
+- Set the delay to 600 ms. Try two notches less than 600 ms apart, then wait and confirm the next notch switches again.
+- Set the delay to 0. With enough desktops available, confirm that rapid consecutive notches each advance one desktop in both directions. Disable mouse wheel switching and confirm the same input leaves the active desktop in place.
+- Save a custom delay, restart Plasma Shell, and reopen the settings. Confirm the saved value is still displayed and applied.
+
 ## Configuration
 
 - Change the inactive symbol and confirm all inactive desktops update
