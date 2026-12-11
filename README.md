@@ -1,160 +1,27 @@
 # Dot Desktop Indicator
 
-Dot Desktop Indicator is a KDE Plasma 6 plasmoid that shows one centered dot per virtual desktop in a compact row, or a column on a vertical panel.
+Dot Desktop Indicator shows one dot per virtual desktop in a KDE Plasma panel. The active desktop uses a solid dot (●), and the others use hollow dots (○). The dots form a row on horizontal panels and a column on vertical panels.
 
-The active desktop is shown as a solid dot by default (`●`) and inactive desktops are shown as hollow dots by default (`○`). Each dot is clickable, mouse wheel switching can be enabled, and the widget is designed for panel use rather than thumbnails, labels, or preview paging.
+![Dot Desktop Indicator showing four virtual desktops with custom colors](screenshots/ManualColors-ActiveBold-InactiveDimmed-Panel.png)
 
-This widget is intended for Plasma panels. Add it from panel edit mode or the panel's widget picker.
+## Install
 
-## Why this exists
+Open the panel's widget picker and choose **Get New… → Download New Plasma Widgets**. Find and install **Dot Desktop Indicator**, then add it to your panel. For installation from a ZIP or source checkout, see the [installation and upgrade guide](INSTALL.md).
 
-This widget is intended as a small Plasma 6 replacement for older pager-style desktop indicators that depended on private pager internals and broke after Plasma changes.
+The widget requires KDE Plasma 6 with KWin. Panel and wheel behavior were tested in Fedora KDE Wayland VMs running Plasma 6.6.4 and 6.8.1. See the [release notes](CHANGELOG.md) for changes.
 
-This project avoids private pager imports such as `org.kde.plasma.private.pager` and uses public Plasma 6 and KWin interfaces instead.
+## Use and configure
 
-## Features
+Click a dot to switch directly to that desktop. Scroll up for the previous desktop or down for the next one anywhere over the indicator, including the gaps. Wheel navigation follows KWin's desktop wrapping setting.
 
-- One indicator per virtual desktop
-- Hollow dot for inactive desktops, solid dot for the active desktop by default
-- Immediate updates when the active desktop changes
-- Immediate updates when desktops are added, removed, reordered, or renamed
-- Click a dot to switch directly to that desktop
-- Optional mouse wheel switching over the dots and the spaces between them
-- Optional custom active and inactive colors
-- Minimal configuration for symbols, font, spacing, colors, and wheel behavior
+The first wheel event switches immediately. **Scroll delay (ms)** sets how long the widget ignores subsequent wheel events. The default is 140 ms, with a range of 0–1,000 ms. Increase it if a sensitive or free-spinning wheel overshoots. Set it to 0 to disable the cooldown, or turn off **Enable mouse wheel switching** to switch by clicking only.
 
-## Mouse wheel switching
+Right-click the widget and open **Configure Dot Desktop Indicator** to change the symbols, font, spacing, colors, active dot weight, or inactive dot dimming.
 
-When mouse wheel switching is enabled, scroll up or down anywhere over the indicator, including the gaps between dots, to move to the previous or next desktop. The widget follows KWin's desktop wrapping setting. Disable mouse wheel switching in the widget settings if you prefer to switch only by clicking a dot.
+The expanded scroll area and configurable delay were contributed by [muskit](https://github.com/muskit) in [PR #1](https://github.com/T313C0mun1s7/dot-desktop-indicator/pull/1).
 
-The first wheel event switches desktops immediately. **Scroll delay (ms)** sets how long the widget ignores further wheel events, from 0 to 1,000 milliseconds. The default is 140 ms, matching the original release. Increase the delay if a sensitive or free-spinning wheel makes you overshoot, or set it to 0 for rapid switching with a notched wheel.
+## Contribute
 
-The scroll area enhancement and configurable scroll delay were contributed by [muskit](https://github.com/muskit) in [pull request #1](https://github.com/T313C0mun1s7/dot-desktop-indicator/pull/1).
+See the [development and packaging notes](DEVNOTES.md), [test checklist](TEST-CHECKLIST.md), and [KDE Store listing materials](STORE-LISTING.md). Report problems through [GitHub Issues](https://github.com/T313C0mun1s7/dot-desktop-indicator/issues).
 
-## Project structure
-
-```text
-.
-├── .gitignore
-├── LICENSE
-├── metadata.json
-├── README.md
-├── INSTALL.md
-├── DEVNOTES.md
-├── STORE-LISTING.md
-├── TEST-CHECKLIST.md
-├── screenshots
-│   └── ...
-└── contents
-    ├── config
-    │   ├── config.qml
-    │   └── main.xml
-    └── ui
-        ├── configGeneral.qml
-        └── main.qml
-```
-
-## Dependencies
-
-- KDE Plasma 6
-- Qt 6
-- KWin
-- `kpackagetool6` for local install and upgrade
-- `dbus-send` for the desktop-switching workaround path
-- Plasma's public QML D-Bus helper module: `org.kde.plasma.workspace.dbus`
-
-## Repository Assets
-
-- `screenshots/` contains the panel and settings screenshots used for documentation and store publishing.
-- `STORE-LISTING.md` contains prepared KDE Store/OpenDesktop listing text and release notes.
-- `LICENSE` contains the repository license text.
-- `dist/` is the ignored output directory for release archives built from this repo.
-
-## Installation
-
-Install from this project directory for the current user:
-
-```bash
-kpackagetool6 -t Plasma/Applet -i .
-```
-
-If a previous version is already installed, upgrade in place:
-
-```bash
-kpackagetool6 -t Plasma/Applet -u .
-```
-
-If you prefer a clean reinstall:
-
-```bash
-kpackagetool6 -t Plasma/Applet -r net.prime42.plasma.dotdesktopindicator
-kpackagetool6 -t Plasma/Applet -i .
-```
-
-Detailed distro-oriented install steps are in [INSTALL.md](./INSTALL.md).
-
-## Local update workflow
-
-From the project directory:
-
-```bash
-kpackagetool6 -t Plasma/Applet -u .
-systemctl --user restart plasma-plasmashell.service
-```
-
-If your session does not use the `plasma-plasmashell.service` unit, use one of these instead:
-
-```bash
-kquitapp6 plasmashell
-plasmashell --replace &
-```
-
-## Uninstall
-
-Remove the plasmoid from the current user account:
-
-```bash
-kpackagetool6 -t Plasma/Applet -r net.prime42.plasma.dotdesktopindicator
-```
-
-## Restarting Plasma Shell for testing
-
-Preferred on Plasma 6 systems that expose the user unit:
-
-```bash
-systemctl --user restart plasma-plasmashell.service
-```
-
-Fallback:
-
-```bash
-kquitapp6 plasmashell
-plasmashell --replace &
-```
-
-## Notes on Plasma 6 compatibility
-
-- This package targets Plasma 6 and Qt 6 only.
-- It uses `metadata.json`, not `metadata.desktop`.
-- It does not use private pager imports.
-- It does not use Plasma 5 pager examples or deprecated pager internals.
-- It targets the Plasma desktop environment and adapts to horizontal and vertical panels at runtime.
-- It is Wayland-first in design, but because it talks to KWin's virtual desktop manager, it should behave the same way on X11-based Plasma sessions that expose the same public interface.
-
-## Copying to another machine
-
-You can copy either the project directory or a zip archive of it to another Plasma 6 machine and install it there with `kpackagetool6`.
-
-Example clean release archive command:
-
-```bash
-cd /path/to/dot-desktop-indicator
-mkdir -p dist
-zip -r dist/net.prime42.plasma.dotdesktopindicator.zip metadata.json contents LICENSE README.md
-```
-
-Then install on the other machine:
-
-```bash
-kpackagetool6 -t Plasma/Applet -i /path/to/dist/net.prime42.plasma.dotdesktopindicator.zip
-```
+Licensed under [GPL-3.0-or-later](LICENSE).

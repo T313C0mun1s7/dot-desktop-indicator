@@ -1,99 +1,30 @@
-# Development Notes
+# Development and packaging
 
-## Public APIs used
+## Desktop state and input
 
-This plasmoid uses:
+The widget watches `org.kde.KWin` on the session bus and reads `desktops`, `current`, and `navigationWrappingAround` from `org.kde.KWin.VirtualDesktopManager` at `/VirtualDesktopManager`. It sorts desktops by position, uses their IDs for switching, and shows the active desktop's name in the tooltip. It refreshes the properties on QML notifications and polls every 150 ms while KWin is registered.
 
-- Plasma 6 applet packaging with `metadata.json`
-- Standard plasmoid configuration serialization through `contents/config/main.xml` and `plasmoid.configuration.*`
-- The public Plasma compatibility module `org.kde.plasma.plasma5support` for its `executable` data source
-- The public Plasma QML D-Bus module `org.kde.plasma.workspace.dbus`
-- KWin's public D-Bus interface `org.kde.KWin.VirtualDesktopManager`
+Reads use `org.kde.plasma.workspace.dbus`. Writes use Plasma5Support's executable data source to run `/usr/bin/dbus-send` and set the `current` property. Keep that write path unless a replacement has been verified in a running panel.
 
-## APIs explicitly avoided
+A mouse area covers the widget so wheel events over dots, gaps, and padding can switch desktops. A positive delay filters subsequent events after each accepted event. Zero bypasses the timer because even a zero-interval QML timer waits for the animation clock. Dot delegates handle left clicks, consume middle clicks, and leave right clicks to Plasma's context menu.
 
-This project does not use:
+## Panel layout and widget discovery
 
-- `org.kde.plasma.private.pager`
-- Deprecated Plasma 5 pager examples
-- Private pager models or pager internals
-- A thumbnail pager or window preview backend
+The representation switches between a row and a column using the panel's `Plasmoid.formFactor`. Unconstrained font metrics set the preferred panel thickness, and rendered glyphs are sized to the available thickness. Keeping those measurements separate avoids a layout binding loop. A Qt5Compat color overlay applies theme or custom colors to the glyphs.
 
-## Why D-Bus was used
+In `metadata.json`, `FormFactors` declares the desktop platform. Panel orientation is determined at runtime. The picker icon is the bundled `contents/icons/dot-desktop-indicator.svg`.
 
-KWin exposes a public virtual desktop manager D-Bus interface at:
+## Prepare a release archive
 
-```text
-service: org.kde.KWin
-path: /VirtualDesktopManager
-interface: org.kde.KWin.VirtualDesktopManager
+Set `KPlugin.Version` in `metadata.json` to the intended release version and commit the change. Run these commands from the repository root.
+
+```sh
+version=$(git show HEAD:metadata.json | python3 -c 'import json, sys; print(json.load(sys.stdin)["KPlugin"]["Version"])')
+archive="dist/net.prime42.plasma.dotdesktopindicator-${version}.zip"
+mkdir -p dist
+git archive --format=zip --output="$archive" HEAD metadata.json contents LICENSE
+unzip -t "$archive"
+sha256sum "$archive"
 ```
 
-The installed `org.kde.kwin` QML import present on Plasma systems is primarily KWin's own scripting and effects API surface, not a normal plasmoid-targeted import module. For a regular Plasma 6 widget package, the safer public route is to talk to KWin through the documented D-Bus interface and use Plasma's public D-Bus QML helpers.
-
-## How desktop state is observed
-
-The plasmoid reads these public properties from `org.kde.KWin.VirtualDesktopManager`:
-
-- `desktops`
-- `current`
-- `navigationWrappingAround`
-
-It refreshes those properties on a short timer and re-normalizes the result into local QML state. In practice that covers:
-
-- current desktop changes
-- desktop count changes
-- desktop creation and removal
-- desktop data changes such as rename or reorder
-
-The `desktops` property is normalized into an in-memory array of:
-
-```text
-{ position, id, name }
-```
-
-The indicators are rendered from that normalized list, sorted by position.
-
-## How switching works
-
-Desktop list, active desktop id, and wrapping behavior are refreshed from `org.kde.KWin.VirtualDesktopManager`.
-
-Direct switching writes the public `current` property on `/VirtualDesktopManager` with the target desktop UUID.
-
-In practice, the read side works reliably with the public QML D-Bus helpers, but the write side was not reliable enough in plasmoid context on the test system. The widget therefore uses the public `org.kde.plasma.plasma5support` executable data source as a minimal workaround to invoke `dbus-send` for the write operation while still reading state from the public D-Bus interface directly in QML.
-
-Clicking a dot or wheel switching uses:
-
-```text
-org.freedesktop.DBus.Properties.Set(
-    "org.kde.KWin.VirtualDesktopManager",
-    "current",
-    <desktop-id-as-string-variant>
-)
-```
-
-Mouse wheel behavior is:
-
-- wheel up: previous desktop
-- wheel down: next desktop
-
-The wheel handler computes the previous or next UUID from the ordered desktop list and respects KWin's `navigationWrappingAround` property. Positive delays filter repeated wheel events. Zero bypasses the cooldown timer because even a zero-interval QML timer waits for the animation clock.
-
-## Visual implementation notes
-
-- Dots are still glyph-based, using `Text` as the source item rather than numbered labels or button backgrounds.
-- Active and inactive states are expressed by glyph substitution.
-- Each desktop gets a fixed-width cell based on font metrics so the row stays visually aligned.
-- The effective font size is clamped against the available panel height to reduce clipping on shorter panels.
-- Colors default to Plasma theme text colors unless configuration disables that behavior.
-- Custom colors are applied through a color overlay on top of the rendered glyph source. That keeps font family, font size, bold active, and custom symbols working while forcing the chosen color reliably.
-- The plasmoid refreshes desktop state explicitly on a short timer using public D-Bus property reads. This is a small workaround to keep the widget in sync in applet context without relying on private pager internals.
-
-## Limitations and assumptions
-
-- Plasma 6 and Qt 6 are required.
-- The widget assumes a KWin-managed Plasma session because it depends on KWin's virtual desktop manager interface.
-- The widget is intended for panel use, not desktop containment use.
-- The widget intentionally does not show desktop thumbnails, previews, or names in the main UI.
-- Right click is left to standard plasmoid handling by not accepting the right mouse button in the desktop delegates.
-- Middle click is intentionally consumed and ignored on the dot delegates.
+The archive places `metadata.json` and `contents/` at its root for KPackage. Build a new archive from the selected release commit if anything changes. Verify the archive using the [test checklist](TEST-CHECKLIST.md) in an isolated Plasma VM. The [changelog](CHANGELOG.md) supplies the release notes, and [STORE-LISTING.md](STORE-LISTING.md) supplies the listing copy and screenshot order.
