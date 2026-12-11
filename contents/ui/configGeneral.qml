@@ -46,6 +46,7 @@ KCM.SimpleKCM {
     property bool cfg_boldActiveSymbol: Plasmoid.configuration.boldActiveSymbol
     property bool cfg_dimInactiveSymbols: Plasmoid.configuration.dimInactiveSymbols
     property bool cfg_enableMouseWheelSwitching: Plasmoid.configuration.enableMouseWheelSwitching
+    property int cfg_mouseWheelSwitchDelay: Plasmoid.configuration.mouseWheelSwitchDelay
 
     QtDialogs.FontDialog {
         id: fontDialog
@@ -192,6 +193,20 @@ KCM.SimpleKCM {
             text: i18n("Enable mouse wheel switching")
             checked: configGeneral.cfg_enableMouseWheelSwitching
             onToggled: configGeneral.cfg_enableMouseWheelSwitching = checked
+        }
+
+        
+        QQC2.SpinBox {
+            from: 0
+            to: 1000
+            stepSize: 50
+            editable: true
+            value: configGeneral.cfg_mouseWheelSwitchDelay
+
+            Kirigami.FormData.label: i18n("Scroll delay:")
+
+            onValueModified: configGeneral.cfg_mouseWheelSwitchDelay = value
+            onValueChanged: configGeneral.cfg_mouseWheelSwitchDelay = value
         }
     }
 }

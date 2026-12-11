@@ -42,5 +42,8 @@
     <entry name="enableMouseWheelSwitching" type="Bool">
       <default>true</default>
     </entry>
+    <entry name="mouseWheelSwitchDelay" type="Int">
+      <default>150</default>
+    </entry>
   </group>
 </kcfg>
