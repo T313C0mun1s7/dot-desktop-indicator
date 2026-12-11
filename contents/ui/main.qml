@@ -21,7 +21,6 @@ PlasmoidItem {
     property string currentDesktopId: ""
     property bool navigationWrappingAround: false
     property bool refreshQueued: false
-    property bool wheelSwitchCooldownActive: false
 
     readonly property string inactiveSymbolText: sanitizedSymbol(Plasmoid.configuration.inactiveSymbol, "○")
     readonly property string activeSymbolText: sanitizedSymbol(Plasmoid.configuration.activeSymbol, "●")
@@ -252,12 +251,16 @@ PlasmoidItem {
     }
 
     function handleWheelSwitch(deltaY) {
-        if (!Plasmoid.configuration.enableMouseWheelSwitching || wheelSwitchCooldownActive || deltaY === 0) {
+        if (!Plasmoid.configuration.enableMouseWheelSwitching || deltaY === 0) {
             return false;
         }
 
-        wheelSwitchCooldownActive = true;
-        wheelCooldownTimer.restart();
+        if (wheelCooldownTimer.interval > 0) {
+            if (wheelCooldownTimer.running) {
+                return false;
+            }
+            wheelCooldownTimer.start();
+        }
 
         if (deltaY > 0) {
             switchRelativeDesktop(-1);
@@ -314,9 +317,8 @@ PlasmoidItem {
 
     Timer {
         id: wheelCooldownTimer
-        interval: Plasmoid.configuration.mouseWheelSwitchDelay
+        interval: Math.max(0, Math.min(1000, Plasmoid.configuration.mouseWheelSwitchDelay))
         repeat: false
-        onTriggered: root.wheelSwitchCooldownActive = false
     }
 
     Component {

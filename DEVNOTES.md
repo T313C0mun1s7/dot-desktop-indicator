@@ -77,7 +77,7 @@ Mouse wheel behavior is:
 - wheel up: previous desktop
 - wheel down: next desktop
 
-The wheel handler computes the previous or next UUID from the ordered desktop list, respects KWin's `navigationWrappingAround` property, and applies a short cooldown so one physical wheel notch advances by one desktop even on higher-resolution wheel settings.
+The wheel handler computes the previous or next UUID from the ordered desktop list and respects KWin's `navigationWrappingAround` property. Positive delays filter repeated wheel events. Zero bypasses the cooldown timer because even a zero-interval QML timer waits for the animation clock.
 
 ## Visual implementation notes
 
