@@ -20,6 +20,10 @@ Customize the symbols, font, spacing, and colors. You can also bold the active d
 
 Requires KDE Plasma 6 with KWin. Add the widget from panel edit mode.
 
+**Upgrading to v1.1**
+
+Upgrade the existing widget in place to keep its settings. If you installed from a ZIP, use `kpackagetool6 -t Plasma/Applet -u /path/to/widget.zip`. Restart Plasma Shell after upgrading so scrolling works in the gaps between the dots. [Upgrade and restart instructions](https://github.com/T313C0mun1s7/dot-desktop-indicator/blob/v1.1/INSTALL.md#upgrade)
+
 ## Screenshot order
 
 1. [Panel with theme colors](screenshots/ThemeColors-ActiveNormal-InactiveNotDimmed-Panel.png)
