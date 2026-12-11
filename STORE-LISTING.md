@@ -1,97 +1,31 @@
-# KDE Store Listing
+# KDE Store listing materials
 
-Use this file as the source text for the OpenDesktop / KDE Store product page.
+- **Name** — Dot Desktop Indicator
+- **Plugin ID** — `net.prime42.plasma.dotdesktopindicator`
+- **Store category** — Plasma 6 Applets
+- **License** — GPL-3.0-or-later
+- **Project and source** — [GitHub repository](https://github.com/T313C0mun1s7/dot-desktop-indicator)
 
-## Product Basics
+## Short description
 
-- Product name: `Dot Desktop Indicator`
-- Product id / plugin id: `net.prime42.plasma.dotdesktopindicator`
-- Category: `Plasma 6 Applets`
-- License: `GPL-3.0-or-later`
-- Source code: `https://github.com/T313C0mun1s7/dot-desktop-indicator`
-- Project homepage: `https://github.com/T313C0mun1s7/dot-desktop-indicator`
+A compact KDE Plasma 6 panel widget that shows one dot per virtual desktop.
 
-## Short Description
+## Description
 
-`A tiny Plasma 6 panel widget that shows one hollow or solid dot per virtual desktop.`
+Dot Desktop Indicator shows a solid dot for the active desktop and hollow dots for the others. It forms a row on horizontal panels and a column on vertical panels.
 
-## Long Description
+Click a dot to switch directly, or scroll anywhere over the indicator, including the gaps. The first wheel event switches immediately. An adjustable cooldown helps prevent overshooting with sensitive or free-spinning wheels. Set it to zero for rapid switching or turn off wheel switching entirely.
 
-```text
-Dot Desktop Indicator is a very small, panel-friendly virtual desktop indicator for KDE Plasma 6.
+Customize the symbols, font, spacing, and colors. You can also bold the active dot or dim the inactive dots.
 
-It shows one centered dot per virtual desktop:
-- inactive desktop = hollow dot
-- active desktop = solid dot
+Requires KDE Plasma 6 with KWin. Add the widget from panel edit mode.
 
-The widget is designed as a clean replacement for older desktop indicator and pager-style widgets that depended on private pager internals and broke after Plasma changes.
+## Screenshot order
 
-Features:
-- one dot per virtual desktop
-- immediate tracking of the active desktop
-- immediate updates when desktops are added, removed, renamed, or reordered
-- click a dot to switch directly to that desktop
-- optional mouse wheel switching
-- configurable active/inactive symbols
-- configurable font family and size
-- configurable spacing
-- optional custom active and inactive colors
-- optional bold active symbol
-- optional dim inactive symbols
+1. [Panel with theme colors](screenshots/ThemeColors-ActiveNormal-InactiveNotDimmed-Panel.png)
+2. [Panel with custom colors](screenshots/ManualColors-ActiveBold-InactiveDimmed-Panel.png)
+3. [Widget settings, including scroll delay](screenshots/DefaultSettings.png)
 
-This widget intentionally does not show thumbnails, labels, tabs, or window previews. The primary active-state indicator is glyph substitution by state.
+## Release materials
 
-Compatibility:
-- KDE Plasma 6
-- Qt 6
-- Wayland-first Plasma environments
-```
-
-## Suggested Tags
-
-Use whichever tags the form allows:
-
-- `plasma`
-- `plasma6`
-- `plasmoid`
-- `widget`
-- `virtual-desktop`
-- `desktop`
-- `panel`
-- `linux`
-- `kde`
-
-## Suggested Screenshot Order
-
-1. `screenshots/ThemeColors-ActiveNormal-InactiveNotDimmed-Panel.png`
-2. `screenshots/ManualColors-ActiveBold-InactiveDimmed-Panel.png`
-3. `screenshots/ManualColors-ActiveBold-InactiveDimmed-Settings.png`
-4. `screenshots/ThemeColors-ActiveBold-InactiveDimmed-Settings.png`
-
-## Suggested First Release Note
-
-`Initial public Plasma 6 release. Panel-friendly virtual desktop dot indicator with click switching, mouse wheel switching, configurable symbols, spacing, font, and optional custom colors.`
-
-## Upload File
-
-Upload the prepared release archive:
-
-```text
-dist/net.prime42.plasma.dotdesktopindicator.zip
-```
-
-Build it from the repo root with:
-
-```bash
-mkdir -p dist
-zip -r dist/net.prime42.plasma.dotdesktopindicator.zip metadata.json contents LICENSE README.md
-```
-
-## Pre-Publish Checklist
-
-- Confirm the GitHub repo is public
-- Confirm the latest code is pushed to `main`
-- Confirm the release zip exists in `dist/`
-- Confirm screenshots are ready
-- Confirm the category is `Plasma 6 Applets`
-- Confirm the license is `GPL-3.0-or-later`
+Use the relevant entry in the [changelog](CHANGELOG.md) for the update notes and the tested ZIP from the [packaging instructions](DEVNOTES.md#prepare-a-release-archive) for the uploaded file. Keep the store version, archive version, and GitHub release version in sync.

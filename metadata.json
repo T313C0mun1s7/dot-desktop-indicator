@@ -15,7 +15,8 @@
         "Icon": "/icons/dot-desktop-indicator.svg",
         "Id": "net.prime42.plasma.dotdesktopindicator",
         "License": "GPL-3.0-or-later",
-        "Name": "Dot Desktop Indicator"
+        "Name": "Dot Desktop Indicator",
+        "Version": "1.1"
     },
     "X-Plasma-API-Minimum-Version": "6.0"
 }

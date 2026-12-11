@@ -1,102 +1,39 @@
-# Install
+# Install, upgrade, or remove
 
-This plasmoid installs per-user with `kpackagetool6`. No system-wide packaging step is required.
+Dot Desktop Indicator requires a KDE Plasma 6 session with KWin. Manual installation uses `kpackagetool6` and applies to the current user. The runtime uses the Plasma Workspace D-Bus QML module, Plasma5Support, Qt 6's Qt5Compat Graphical Effects module, and `/usr/bin/dbus-send`.
 
-The package id is:
+## Install
 
-```text
-net.prime42.plasma.dotdesktopindicator
+Open the panel's widget picker and choose **Get New… → Download New Plasma Widgets**. Search for **Dot Desktop Indicator**, install it, and add it to your panel.
+
+For a manual installation, download the widget ZIP attached to a [GitHub release](https://github.com/T313C0mun1s7/dot-desktop-indicator/releases). Choose **Get New… → Install Widget From Local File…** in the picker or run this command in a terminal.
+
+```sh
+kpackagetool6 -t Plasma/Applet -i /path/to/widget.zip
 ```
 
-## Fedora / Nobara
+To install from a source checkout, run `kpackagetool6 -t Plasma/Applet -i .` from its root. Open a panel's widget picker and add **Dot Desktop Indicator**. You can search by name or look under **Windows and Tasks**.
 
-Assuming you are already in a Plasma 6 session and this project directory exists locally:
+## Upgrade
 
-```bash
-cd /path/to/dot-desktop-indicator
+For a manual upgrade, pass the new ZIP to `--upgrade` to keep your existing panel instance and settings. For a source checkout, use `.` as the path.
+
+```sh
+kpackagetool6 -t Plasma/Applet -u /path/to/widget.zip
+```
+
+Restart Plasma Shell so the running panel loads the updated files. If your session uses the Plasma Shell user service, run the following in your Plasma session.
+
+```sh
+systemctl --user restart plasma-plasmashell.service
+```
+
+On sessions without that service, sign out and back in when convenient. A shell restart can also refresh the widget picker if a new installation doesn't appear.
+
+## Remove
+
+Remove the widget from your panels, then uninstall the per-user package if you no longer need it.
+
+```sh
 kpackagetool6 -t Plasma/Applet -r net.prime42.plasma.dotdesktopindicator
-kpackagetool6 -t Plasma/Applet -i .
-systemctl --user restart plasma-plasmashell.service
-```
-
-After installation, add the widget from panel edit mode so Plasma inserts it into the panel rather than the desktop containment flow.
-
-If the remove step reports that the package is not installed yet, ignore that and continue with the install command.
-
-Upgrade without removing first:
-
-```bash
-cd /path/to/dot-desktop-indicator
-kpackagetool6 -t Plasma/Applet -u .
-systemctl --user restart plasma-plasmashell.service
-```
-
-Uninstall:
-
-```bash
-kpackagetool6 -t Plasma/Applet -r net.prime42.plasma.dotdesktopindicator
-systemctl --user restart plasma-plasmashell.service
-```
-
-## Arch / CachyOS
-
-The commands are the same for a local per-user install:
-
-```bash
-cd /path/to/dot-desktop-indicator
-kpackagetool6 -t Plasma/Applet -r net.prime42.plasma.dotdesktopindicator
-kpackagetool6 -t Plasma/Applet -i .
-systemctl --user restart plasma-plasmashell.service
-```
-
-After installation, add the widget from panel edit mode.
-
-Upgrade without removing first:
-
-```bash
-cd /path/to/dot-desktop-indicator
-kpackagetool6 -t Plasma/Applet -u .
-systemctl --user restart plasma-plasmashell.service
-```
-
-Uninstall:
-
-```bash
-kpackagetool6 -t Plasma/Applet -r net.prime42.plasma.dotdesktopindicator
-systemctl --user restart plasma-plasmashell.service
-```
-
-## Install from a copied zip archive
-
-If you copy the plasmoid to another machine as a zip archive, install it directly from the archive:
-
-```bash
-kpackagetool6 -t Plasma/Applet -r net.prime42.plasma.dotdesktopindicator
-kpackagetool6 -t Plasma/Applet -i /path/to/net.prime42.plasma.dotdesktopindicator.zip
-systemctl --user restart plasma-plasmashell.service
-```
-
-Example command to create that archive from the parent directory of this project:
-
-```bash
-cd /path/to/dot-desktop-indicator
-mkdir -p dist
-zip -r dist/net.prime42.plasma.dotdesktopindicator.zip metadata.json contents LICENSE README.md
-```
-
-## Fallback Plasma shell restart
-
-If `systemctl --user restart plasma-plasmashell.service` is not available in your session, restart the shell with:
-
-```bash
-kquitapp6 plasmashell
-plasmashell --replace &
-```
-
-## Where the package is installed
-
-Per-user installs go into the standard local Plasma package location managed by KPackage:
-
-```text
-~/.local/share/plasma/plasmoids/net.prime42.plasma.dotdesktopindicator
 ```

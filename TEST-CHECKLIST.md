@@ -1,57 +1,30 @@
-# Test Checklist
+# Test checklist
 
-## Install and load
+Use an isolated KDE Plasma VM. Record the Plasma version and session type, and test with at least four virtual desktops.
 
-- Install the plasmoid with `kpackagetool6 -t Plasma/Applet -i .`
-- Restart Plasma Shell
-- Confirm `Dot Desktop Indicator` appears in the widget picker
-- Add it to a panel
-- Remove it from the panel and add it again
+## Package and widget picker
 
-## Desktop state updates
+- [ ] Check the release ZIP with `unzip -t`. Verify that `metadata.json`, `contents/`, and the license are at the archive root and the package version matches the intended release.
+- [ ] Install the ZIP with `kpackagetool6 -t Plasma/Applet -i /path/to/widget.zip`. Search for **Dot Desktop Indicator** in the panel's widget picker and check the one-solid, three-hollow-dot icon.
+- [ ] Add the widget to a panel, remove it, and add it again. Verify that it also works on a vertical panel.
+- [ ] In a clean test profile, install the previous published archive and change a setting. Upgrade directly to the new ZIP with `kpackagetool6 -t Plasma/Applet -u /path/to/widget.zip`. Restart Plasma Shell and confirm the existing panel instance and saved setting survive.
+- [ ] Open the store listing's selected screenshots and record the candidate ZIP's SHA-256 digest.
 
-- Confirm one dot is shown for each current virtual desktop
-- Change the active desktop with a keyboard shortcut and confirm the solid dot moves immediately
-- Add a virtual desktop in Plasma settings and confirm a new dot appears immediately
-- Remove a virtual desktop and confirm the dot count decreases immediately
-- Rename or reorder desktops in Plasma settings and confirm the widget keeps following KWin's desktop order without stale state
+## Desktop state and interaction
 
-## Interaction
-
-- Click each dot and confirm it switches to that desktop
-- Middle click a dot and confirm nothing happens
-- Right click the widget and confirm the normal plasmoid context menu still appears
-- With wheel switching enabled, scroll up and down over a dot and confirm the previous and next desktops are selected
-- Repeat over the gaps and padding between and around dots; confirm each area switches desktops
-- Check that wheel events over neighboring panel widgets retain their normal behavior
-- Disable wheel switching and repeat over dots, gaps, and padding; confirm no desktop switch occurs
-- Repeat the interaction checks on horizontal and vertical panels
+- [ ] Click a dot and confirm it switches desktops. Change desktops with Plasma's keyboard shortcut and confirm the solid dot follows. Check that middle-click does nothing and right-click opens the applet menu.
+- [ ] Add, remove, rename, and reorder desktops. Confirm the dot count and order and the active desktop name in the tooltip.
+- [ ] Scroll up and down over a dot, between dots, and in the widget's padding on each panel orientation. Check KWin's wrapping setting at the ends and verify scrolling on an adjacent widget still works as expected.
 
 ## Scroll delay
 
-- On a fresh instance, confirm **Scroll delay (ms)** starts at 140. Scroll rapidly in each direction and check that events arriving during the cooldown are ignored.
-- Set the delay to 600 ms. Try two notches less than 600 ms apart, then wait and confirm the next notch switches again.
-- Set the delay to 0. With enough desktops available, confirm that rapid consecutive notches each advance one desktop in both directions. Disable mouse wheel switching and confirm the same input leaves the active desktop in place.
-- Save a custom delay, restart Plasma Shell, and reopen the settings. Confirm the saved value is still displayed and applied.
+- [ ] On a fresh instance, confirm **Scroll delay (ms)** is 140. Scroll in a quick burst. Check that the first event switches immediately and events within the cooldown are ignored.
+- [ ] Set it to 600 ms. Verify the first event still switches immediately, an event inside the cooldown is ignored, and the next event after the cooldown switches again.
+- [ ] At 0 ms, check that rapid notches switch multiple consecutive desktops in both directions. Turn off wheel switching and confirm the same input leaves the desktop unchanged.
+- [ ] Save 0 ms and then a nonzero delay. After restarting Plasma Shell in each case, reopen the settings and verify both the displayed value and wheel behavior.
 
-## Configuration
+## Appearance and sizing
 
-- Change the inactive symbol and confirm all inactive desktops update
-- Change the active symbol and confirm the active desktop updates
-- Change the font family override and confirm the dots use it
-- Clear the font family override and confirm the widget goes back to the default font
-- Change the font size and confirm the dots resize without clipping at common panel heights
-- Change spacing and confirm the gaps between dots update
-- Disable theme colors and confirm the inactive and active color pickers control the dots
-- Reopen the settings dialog after disabling theme colors and confirm the toggle state persists
-- Enable `Bold active symbol` and confirm only the active dot changes weight
-- Enable `Dim inactive symbols` and confirm inactive dots become visually quieter
-
-## Panel sizes
-
-- Test the widget on a short panel height
-- Test the widget on a medium panel height
-- Test the widget on a taller panel height
-- Test a vertical panel at narrow, medium, and wide widths with at least four desktops; confirm all symbols fit in a column
-- Resize both panel orientations with custom symbols, font sizes, and colors; confirm symbols remain centered and legible
-- Restart Plasma Shell and check its journal for widget-specific QML binding-loop warnings
+- [ ] Change both symbols, choose and clear a font override, and adjust font size and spacing.
+- [ ] Turn off **Use theme colors**, change both colors, and reopen settings to verify persistence. Check **Bold active symbol** and **Dim inactive symbols**.
+- [ ] On both orientations, try thin, medium, and thick panels. Confirm the indicators remain centered and legible. Check the Plasma Shell journal for widget-specific QML binding-loop warnings.
