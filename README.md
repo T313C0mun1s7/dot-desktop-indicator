@@ -136,7 +136,7 @@ plasmashell --replace &
 - It uses `metadata.json`, not `metadata.desktop`.
 - It does not use private pager imports.
 - It does not use Plasma 5 pager examples or deprecated pager internals.
-- It is intended for panel use and ships only horizontal and vertical form factors.
+- It targets the Plasma desktop environment and adapts to horizontal and vertical panels at runtime.
 - It is Wayland-first in design, but because it talks to KWin's virtual desktop manager, it should behave the same way on X11-based Plasma sessions that expose the same public interface.
 
 ## Copying to another machine

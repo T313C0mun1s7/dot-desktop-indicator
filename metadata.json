@@ -10,8 +10,7 @@
         "Description": "A tiny virtual desktop indicator that shows one hollow or solid dot per desktop.",
         "EnabledByDefault": true,
         "FormFactors": [
-            "horizontal",
-            "vertical"
+            "desktop"
         ],
         "Icon": "preferences-desktop-virtual",
         "Id": "net.prime42.plasma.dotdesktopindicator",
