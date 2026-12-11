@@ -12,7 +12,7 @@
         "FormFactors": [
             "desktop"
         ],
-        "Icon": "preferences-desktop-virtual",
+        "Icon": "/icons/dot-desktop-indicator.svg",
         "Id": "net.prime42.plasma.dotdesktopindicator",
         "License": "GPL-3.0-or-later",
         "Name": "Dot Desktop Indicator"
